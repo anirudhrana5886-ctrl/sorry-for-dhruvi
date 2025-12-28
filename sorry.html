@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sorry Dhruvi 🧸💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { transition: all 0.4s ease; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd6e0, #fff1c1);
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Card */
+.container {
+  background: #fff;
+  width: 92%;
+  max-width: 440px;
+  padding: 30px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+  animation: slideUp 1.2s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+h1 {
+  color: #ff5c8a;
+}
+
+p {
+  color: #555;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Heart */
+.heart {
+  font-size: 52px;
+  margin: 15px 0;
+  animation: beat 1.3s infinite;
+}
+
+@keyframes beat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+/* Buttons */
+button {
+  margin: 8px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #ff5c8a, #ff9aa2);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(255,92,138,0.4);
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+/* Hidden sections */
+.hidden {
+  display: none;
+  margin-top: 15px;
+  font-weight: bold;
+  color: #ff5c8a;
+}
+
+/* Teddy stickers */
+.teddy {
+  position: absolute;
+  font-size: 28px;
+  animation: floatTeddy 8s linear infinite;
+  opacity: 0.9;
+}
+
+@keyframes floatTeddy {
+  0% { bottom: -30px; opacity: 0; }
+  10% { opacity: 1; }
+  100% {
+    bottom: 110%;
+    transform: translateX(50px) rotate(10deg);
+    opacity: 0;
+  }
+}
+
+/* Promise box */
+.promise {
+  background: #fff5f8;
+  border-radius: 20px;
+  padding: 15px;
+  margin-top: 15px;
+  font-size: 14px;
+  color: #444;
+}
+
+/* Signature */
+.sign {
+  margin-top: 20px;
+  font-style: italic;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Soft music -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_6d1c98bdbc.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>I’m Really Sorry, Dhruvi 🥺🧸</h1>
+
+  <p>
+    Dhruvi 💗,<br>
+    I know I made a mistake 😔<br>
+    and I truly regret hurting you.<br><br>
+    You mean more to me than words can say 🌸<br>
+    Please don’t stay upset 🫶
+  </p>
+
+  <div class="heart">❤️</div>
+
+  <button onclick="forgive()">Forgive Me 🥹</button>
+  <button onclick="hug()">Need a Hug? 🤗</button>
+  <button onclick="surprise()">Open Surprise 🎁</button>
+
+  <div id="msg1" class="hidden">
+    Yayyy 🥹💖 Thank you for forgiving me 🌸
+  </div>
+
+  <div id="msg2" class="hidden">
+    Sending you the tightest hug 🤗🧸💞
+  </div>
+
+  <div id="msg3" class="hidden promise">
+    💌 My Promise to You:<br><br>
+    I’ll listen more 👂  
+    I’ll care deeper 💕  
+    I’ll never take you for granted 🌍  
+  </div>
+
+  <div class="sign">
+    — Always yours 💝<br>
+    Anirudh
+  </div>
+</div>
+
+<script>
+function forgive() {
+  document.getElementById("msg1").style.display = "block";
+}
+
+function hug() {
+  document.getElementById("msg2").style.display = "block";
+}
+
+function surprise() {
+  document.getElementById("msg3").style.display = "block";
+}
+
+/* Floating teddy stickers */
+const teddies = ["🧸","🧸","🧸","💖","🌸"];
+
+setInterval(() => {
+  const teddy = document.createElement("div");
+  teddy.classList.add("teddy");
+  teddy.innerHTML = teddies[Math.floor(Math.random() * teddies.length)];
+  teddy.style.left = Math.random() * 100 + "vw";
+  teddy.style.fontSize = Math.random() * 18 + 24 + "px";
+  document.body.appendChild(teddy);
+
+  setTimeout(() => {
+    teddy.remove();
+  }, 8000);
+}, 500);
+</script>
+
+</body>
+</html>
